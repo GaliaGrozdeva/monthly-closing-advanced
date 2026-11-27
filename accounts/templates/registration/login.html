@@ -1,0 +1,17 @@
+{% extends "accounts/auth_base.html" %}
+
+{% block title %}Вход{% endblock %}
+
+{% block content %}
+    <h1 id="page-title">Вход</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_div }}
+        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+        <button type="submit">Влез</button>
+    </form>
+{% endblock %}
+
+{% block account_link %}
+    Нямаш профил? <a href="{% url 'register' %}">Регистрация</a>
+{% endblock %}

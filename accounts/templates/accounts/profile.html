@@ -1,0 +1,29 @@
+{% extends "accounts/auth_base.html" %}
+
+{% block title %}Моят профил{% endblock %}
+
+{% block content %}
+    <h1 id="page-title">Моят профил</h1>
+    {% if user.is_authenticated %}
+        <dl class="profile-details">
+            <dt>Потребител</dt>
+            <dd>{{ user.get_username }}</dd>
+            <dt>Роля</dt>
+            <dd>{{ user.groups.all|join:", "|default:"Без зададена роля" }}</dd>
+            <dt>Телефон</dt>
+            <dd>{{ user.profile.phone|default:"Не е посочен" }}</dd>
+        </dl>
+    {% endif %}
+{% endblock %}
+
+{% block account_link %}
+    {% if user.is_authenticated %}
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{% url 'login' %}">
+            <button type="submit">Изход</button>
+        </form>
+    {% else %}
+        <a href="{% url 'login' %}?next={% url 'profile' %}">Вход в профила</a>
+    {% endif %}
+{% endblock %}

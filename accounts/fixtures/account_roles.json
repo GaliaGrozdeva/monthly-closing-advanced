@@ -1,0 +1,14 @@
+[
+{
+  "model": "auth.group",
+  "fields": {
+    "name": "Клиент"
+  }
+},
+{
+  "model": "auth.group",
+  "fields": {
+    "name": "Счетоводител"
+  }
+}
+]

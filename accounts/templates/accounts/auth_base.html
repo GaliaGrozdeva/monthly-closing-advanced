@@ -1,0 +1,24 @@
+{% load static %}
+<!doctype html>
+<html lang="bg">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{% endblock %} · Документи за месеца</title>
+    <link rel="stylesheet" href="{% static 'accounts/auth.css' %}">
+</head>
+<body>
+    <header class="brand">
+        <span class="folder" aria-hidden="true"></span>
+        Документи за месеца
+    </header>
+    <div class="card">
+        <main aria-labelledby="page-title">
+            {% block content %}{% endblock %}
+        </main>
+        <footer>
+            <nav aria-label="Достъп до профила">{% block account_link %}{% endblock %}</nav>
+        </footer>
+    </div>
+</body>
+</html>
