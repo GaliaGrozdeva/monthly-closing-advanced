@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Библиотека с процедури{% endblock %}
+{% block card_class %}library-card{% endblock %}
+
+{% block content %}
+    <h1 id="page-title">Библиотека с процедури</h1>
+    {% url 'procedures:create' as create_url %}
+    {% if create_url and perms.procedures.add_procedure %}
+        <a href="{{ create_url }}">Нова процедура</a>
+    {% endif %}
+    {% if object_list %}
+        <ul class="procedure-list">
+            {% for procedure in object_list %}
+                <li><a href="{% url 'procedures:detail' procedure.pk %}">{{ procedure.title }}</a></li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Все още няма добавени процедури.</p>
+        {% include "shared/procedure_example.html" %}
+    {% endif %}
+{% endblock %}

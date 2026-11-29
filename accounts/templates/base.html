@@ -1,0 +1,49 @@
+{% load static %}
+<!doctype html>
+<html lang="bg">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{% endblock %} · Документи за месеца</title>
+    <link rel="stylesheet" href="{% static 'accounts/auth.css' %}">
+    <link rel="stylesheet" href="{% static 'shared/library.css' %}">
+</head>
+<body>
+    {% url 'procedures:list' as library_url %}
+    <header class="brand">
+        <span class="brand-name"><span class="folder" aria-hidden="true"></span>Документи за месеца</span>
+        <nav aria-label="Основно меню">
+            {% if library_url %}
+                <a class="menu-action" href="{{ library_url }}">Библиотека</a>
+            {% else %}
+                <button class="menu-action" type="button" popovertarget="library">Библиотека</button>
+            {% endif %}
+        </nav>
+    </header>
+
+    {% if not library_url %}
+        <section id="library" class="library-dialog" popover role="dialog" aria-labelledby="library-title">
+            <h2 id="library-title">Библиотека с процедури</h2>
+            {% include "shared/procedure_example.html" %}
+            <button type="button" popovertarget="library" popovertargetaction="hide">Затвори</button>
+        </section>
+    {% endif %}
+
+    <div class="card {% block card_class %}{% endblock %}">
+        <main aria-labelledby="page-title">
+            {% block content %}{% endblock %}
+        </main>
+        <footer>
+            <nav aria-label="Достъп до профила">
+                {% block account_link %}
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'profile' %}">Моят профил</a>
+                    {% else %}
+                        <a href="{% url 'login' %}">Вход в профила</a>
+                    {% endif %}
+                {% endblock %}
+            </nav>
+        </footer>
+    </div>
+</body>
+</html>

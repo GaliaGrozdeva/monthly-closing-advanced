@@ -14,4 +14,5 @@ urlpatterns = [
         login_required(TemplateView.as_view(template_name="accounts/profile.html")),
         name="profile",
     ),
+    path("procedures/", include("procedures.urls")),
 ]

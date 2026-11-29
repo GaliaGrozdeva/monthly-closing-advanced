@@ -1,0 +1,38 @@
+[
+{
+  "model": "auth.group",
+  "fields": {
+    "name": "Клиент",
+    "permissions": [
+      [
+        "view_procedure",
+        "procedures",
+        "procedure"
+      ]
+    ]
+  }
+},
+{
+  "model": "auth.group",
+  "fields": {
+    "name": "Счетоводител",
+    "permissions": [
+      [
+        "add_procedure",
+        "procedures",
+        "procedure"
+      ],
+      [
+        "change_procedure",
+        "procedures",
+        "procedure"
+      ],
+      [
+        "view_procedure",
+        "procedures",
+        "procedure"
+      ]
+    ]
+  }
+}
+]
