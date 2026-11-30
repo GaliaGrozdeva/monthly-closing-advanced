@@ -1,4 +1,8 @@
+import re
+
 from django.contrib.auth.mixins import PermissionRequiredMixin
+from django.db.models import Q
+from django.db.models.functions import Length
 from django.urls import reverse_lazy
 from django.views.generic import ListView, DetailView, CreateView, UpdateView
 
@@ -7,6 +11,18 @@ from .models import Procedure
 
 class ProcedureListView(ListView):
     model = Procedure
+
+    def get_queryset(self):
+        q = self.request.GET.get("q", "").strip()
+        if not q:
+            return Procedure.objects.order_by("-pk")
+
+        escaped = re.escape(q)
+        return (
+            Procedure.objects.filter(title__iregex=escaped)
+            .alias(at_start=Q(title__iregex=f"^{escaped}"))
+            .order_by("-at_start", Length("title"), "pk")
+        )
 
 
 class ProcedureDetailView(DetailView):
