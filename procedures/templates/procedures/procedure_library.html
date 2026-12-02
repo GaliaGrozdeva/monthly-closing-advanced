@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Библиотека с процедури{% endblock %}
+{% block card_class %}library-card{% endblock %}
+
+{% block content %}
+    <h1 id="page-title">Библиотека с процедури</h1>
+    {% url 'procedures:create' as create_url %}
+    {% if create_url and perms.procedures.add_procedure %}
+        <a href="{{ create_url }}">Нова процедура</a>
+    {% endif %}
+    {% with query=request.GET.q.strip|default:"" %}
+        <form class="procedure-search" role="search" method="get" action="{% url 'procedures:list' %}">
+            <label for="procedure-query">Търси по заглавие</label>
+            <auto-complete src="{% url 'procedures:list' %}?suggest=1" for="procedure-suggestions">
+                <input type="search" id="procedure-query" name="q" value="{{ query }}" maxlength="150"
+                       placeholder="Част от заглавието" autocomplete="off" autofocus>
+                <ul id="procedure-suggestions" class="procedure-suggestions" role="listbox"
+                    aria-label="Предложени процедури" hidden></ul>
+            </auto-complete>
+            <button type="submit">Търси</button>
+            {% if query %}<a href="{% url 'procedures:list' %}">Изчисти</a>{% endif %}
+        </form>
+        {% if object_list %}
+            {% if query %}<p class="procedure-count">Резултати ({{ object_list|length }})</p>{% endif %}
+            <igc-highlight search-text="{{ query }}">
+            <ul class="procedure-list">
+                {% for procedure in object_list %}
+                    <li><a href="{% url 'procedures:detail' procedure.pk %}">{{ procedure.title }}</a></li>
+                {% endfor %}
+            </ul>
+            </igc-highlight>
+        {% elif query %}
+            <p>Няма процедури с „{{ query }}“ в заглавието.</p>
+        {% else %}
+            <p>Все още няма добавени процедури.</p>
+            {% include "shared/procedure_example.html" %}
+        {% endif %}
+    {% endwith %}
+    <script type="module" src="{% static 'procedures/vendor/auto-complete-3.8.0.js' %}"></script>
+    <script type="module" src="{% static 'procedures/vendor/highlight-7.5.0.js' %}"></script>
+{% endblock %}
