@@ -1,0 +1,13 @@
+{% if errors %}
+    <ul class="errorlist" role="alert"{% if error_id %} id="{{ error_id }}_error"{% endif %}>
+        {% for error in errors.as_data %}
+            {% if error.code == "unique" and field_name == "eik" %}
+                <li>Вече има фирма с този ЕИК.</li>
+            {% elif error.code == "unique_together" and duplicate_message %}
+                <li>{{ duplicate_message }}</li>
+            {% else %}
+                {% for message in error.messages %}<li>{{ message }}</li>{% endfor %}
+            {% endif %}
+        {% endfor %}
+    </ul>
+{% endif %}

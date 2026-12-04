@@ -49,11 +49,22 @@
 .procedure-list { margin: 1rem 0 0; padding-left: 1.25rem; }
 .procedure-list li + li { margin-top: .65rem; }
 .procedure-text p { margin: .65rem 0; }
-.procedure-actions { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 1.25rem; }
-.procedure-actions button { width: auto; }
-.procedure-actions a { padding-block: .45rem; }
+.procedure-actions, .record-actions { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 1.25rem; }
+.procedure-actions button, .record-actions button { width: auto; }
+.procedure-actions a, .record-actions a { padding-block: .45rem; }
 .procedure-actions .delete-button { background: #80342e; }
 .procedure-actions .delete-button:hover { background: #6c2722; }
+
+.record-form select {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: .55rem .75rem;
+    border: 1px solid #778b82;
+    border-radius: .4rem;
+    background: white;
+    color: inherit;
+    font: inherit;
+}
 
 .procedure-form textarea {
     width: 100%;

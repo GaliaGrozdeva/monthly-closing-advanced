@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block title %}Месечно досие{% endblock %}
+
+{% block content %}
+    <h1 id="page-title">{% if object %}Редакция на месечно досие{% else %}Ново месечно досие{% endif %}</h1>
+    {% url 'dossiers:list' as cancel_url %}
+    {% include "shared/record_form.html" with duplicate_message="За тази фирма вече има досие за избрания месец и година." %}
+{% endblock %}

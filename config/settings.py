@@ -22,6 +22,8 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'accounts.apps.AccountsConfig',
     'procedures.apps.ProceduresConfig',
+    'companies.apps.CompaniesConfig',
+    'dossiers.apps.DossiersConfig',
 ]
 
 MIDDLEWARE = [

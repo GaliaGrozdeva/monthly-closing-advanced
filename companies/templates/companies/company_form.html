@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block title %}Фирма{% endblock %}
+
+{% block content %}
+    <h1 id="page-title">{% if object %}Редакция на фирма{% else %}Нова фирма{% endif %}</h1>
+    {% url 'companies:list' as cancel_url %}
+    {% include "shared/record_form.html" %}
+{% endblock %}
