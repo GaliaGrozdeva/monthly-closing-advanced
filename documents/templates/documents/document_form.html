@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block title %}Качване на документ{% endblock %}
+
+{% block content %}
+    <h1 id="page-title">Качване на документ</h1>
+    {% url 'dossiers:list' as list_url %}
+    {% if dossier %}{% url 'dossiers:detail' dossier.pk as detail_url %}{% endif %}
+    {% include "shared/record_form.html" with cancel_url=detail_url|default:list_url dossier_context=dossier submit_label="Качи документа" %}
+{% endblock %}

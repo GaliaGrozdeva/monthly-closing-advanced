@@ -1,0 +1,5 @@
+<form method="post" class="procedure-actions">
+    {% csrf_token %}
+    <a href="{{ cancel_url }}">Отказ</a>
+    <button class="delete-button" type="submit">{{ label }}</button>
+</form>

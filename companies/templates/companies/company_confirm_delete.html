@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Изтриване на фирма{% endblock %}
+{% block content %}
+    <h1 id="page-title">Изтриване на фирма</h1>
+    <p>Да се изтрие ли „<strong>{{ object.name }}</strong>“ с ЕИК <strong>{{ object.eik }}</strong>?</p>
+    {% with count=object.dossiers.count %}
+        {% if count %}<p>С фирмата ще бъдат изтрити и свързаните месечни досиета ({{ count }}).</p>{% endif %}
+    {% endwith %}
+    {% url 'companies:detail' object.pk as detail_url %}
+    {% url 'companies:list' as list_url %}
+    {% include "shared/delete_actions.html" with cancel_url=detail_url|default:list_url label="Изтрий фирмата" %}
+{% endblock %}

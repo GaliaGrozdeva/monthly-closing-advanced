@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Изтриване на процедура{% endblock %}
+{% block card_class %}library-card{% endblock %}
+
+{% block content %}
+    <h1 id="page-title">Изтриване на процедура</h1>
+    <p>Да се изтрие ли процедурата „<strong>{{ object.title }}</strong>“?</p>
+    {% url 'procedures:detail' object.pk as cancel_url %}
+    {% include "shared/delete_actions.html" with label="Изтрий процедурата" %}
+{% endblock %}

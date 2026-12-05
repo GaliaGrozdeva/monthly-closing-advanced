@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block title %}Очакван документ{% endblock %}
+
+{% block content %}
+    <h1 id="page-title">Добавяне на очакван документ</h1>
+    {% url 'dossiers:list' as list_url %}
+    {% if dossier %}{% url 'dossiers:detail' dossier.pk as detail_url %}{% endif %}
+    {% include "shared/record_form.html" with dossier_context=dossier cancel_url=detail_url|default:list_url submit_label="Добави" %}
+{% endblock %}

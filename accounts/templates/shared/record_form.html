@@ -1,5 +1,11 @@
-<form method="post" class="record-form">
+<form method="post" class="record-form"{% if form.is_multipart %} enctype="multipart/form-data"{% endif %}>
     {% csrf_token %}
+    {% if dossier_context %}
+        <div>
+            <label for="upload-dossier">Месечно досие</label>
+            <input id="upload-dossier" type="text" value="{{ dossier_context.company.name }} · ЕИК {{ dossier_context.company.eik }} · {{ dossier_context.month|stringformat:'02d' }}.{{ dossier_context.year|stringformat:'d' }}" readonly>
+        </div>
+    {% endif %}
     {% include "shared/record_errors.html" with errors=form.non_field_errors duplicate_message=duplicate_message only %}
     {% for field in form %}
         {% if field.is_hidden %}
@@ -21,7 +27,7 @@
         {% endif %}
     {% endfor %}
     <div class="record-actions">
-        <button type="submit">Запази</button>
+        <button type="submit">{{ submit_label|default:"Запази" }}</button>
         <a href="{% if cancel_url %}{{ cancel_url }}{% else %}{% url 'profile' %}{% endif %}">Отказ</a>
     </div>
 </form>

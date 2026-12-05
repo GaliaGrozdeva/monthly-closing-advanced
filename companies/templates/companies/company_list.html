@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Фирми{% endblock %}
+{% block card_class %}library-card{% endblock %}
+
+{% block content %}
+    <h1 id="page-title">Фирми</h1>
+    {% if perms.companies.add_company %}
+        <a href="{% url 'companies:create' %}">Нова фирма</a>
+    {% endif %}
+    {% if object_list %}
+        <table class="record-table" aria-labelledby="page-title">
+            <thead><tr><th scope="col">Име на фирмата</th><th scope="col">ЕИК</th></tr></thead>
+            <tbody>
+                {% for company in object_list %}
+                    {% url 'companies:detail' company.pk as detail_url %}
+                    <tr>
+                        <td>
+                            {% if detail_url %}<a href="{{ detail_url }}">{{ company.name }}</a>{% else %}{{ company.name }}{% endif %}
+                            {% if perms.companies.change_company %}
+                                {% url 'companies:update' company.pk as edit_url %}
+                                {% if edit_url %}
+                                    <div><a href="{{ edit_url }}" aria-label="Редактирай {{ company.name }}, ЕИК {{ company.eik }}">Редактирай</a></div>
+                                {% endif %}
+                            {% endif %}
+                        </td>
+                        <td>{{ company.eik }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Все още нямаш фирми за преглед.</p>
+    {% endif %}
+{% endblock %}

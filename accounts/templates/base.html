@@ -7,6 +7,7 @@
     <title>{% block title %}{% endblock %} · Документи за месеца</title>
     <link rel="stylesheet" href="{% static 'accounts/auth.css' %}">
     <link rel="stylesheet" href="{% static 'shared/library.css' %}">
+    {% block extra_head %}{% endblock %}
 </head>
 <body>
     {% url 'procedures:list' as library_url %}
@@ -17,6 +18,16 @@
                 <a class="menu-action" href="{{ library_url }}">Библиотека</a>
             {% else %}
                 <button class="menu-action" type="button" popovertarget="library">Библиотека</button>
+            {% endif %}
+            {% if user.is_authenticated %}
+                {% url 'companies:list' as companies_url %}
+                {% url 'dossiers:list' as dossiers_url %}
+                {% if companies_url %}<a class="menu-action" href="{{ companies_url }}">Фирми</a>{% endif %}
+                {% if dossiers_url %}<a class="menu-action" href="{{ dossiers_url }}">Месечни досиета</a>{% endif %}
+                {% if perms.dossiers.view_monthlyreport %}
+                    {% url 'dossiers:report' as report_url %}
+                    {% if report_url %}<a class="menu-action" href="{{ report_url }}">Справка за липси</a>{% endif %}
+                {% endif %}
             {% endif %}
         </nav>
     </header>

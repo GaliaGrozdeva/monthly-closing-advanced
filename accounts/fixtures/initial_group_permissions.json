@@ -5,6 +5,16 @@
     "name": "Клиент",
     "permissions": [
       [
+        "view_company",
+        "companies",
+        "company"
+      ],
+      [
+        "view_dossier",
+        "dossiers",
+        "dossier"
+      ],
+      [
         "view_procedure",
         "procedures",
         "procedure"
@@ -18,12 +28,57 @@
     "name": "Счетоводител",
     "permissions": [
       [
+        "add_company",
+        "companies",
+        "company"
+      ],
+      [
+        "change_company",
+        "companies",
+        "company"
+      ],
+      [
+        "delete_company",
+        "companies",
+        "company"
+      ],
+      [
+        "view_company",
+        "companies",
+        "company"
+      ],
+      [
+        "add_dossier",
+        "dossiers",
+        "dossier"
+      ],
+      [
+        "change_dossier",
+        "dossiers",
+        "dossier"
+      ],
+      [
+        "delete_dossier",
+        "dossiers",
+        "dossier"
+      ],
+      [
+        "view_dossier",
+        "dossiers",
+        "dossier"
+      ],
+      [
         "add_procedure",
         "procedures",
         "procedure"
       ],
       [
         "change_procedure",
+        "procedures",
+        "procedure"
+      ],
+      [
+        "delete_procedure",
         "procedures",
         "procedure"
       ],

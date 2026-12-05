@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Проверка на документ{% endblock %}
+
+{% block content %}
+    <h1 id="page-title">Проверка на документ</h1>
+    <p>{{ object.expected.document_type }} · {{ object.expected.file_format|upper }}</p>
+    {% url 'documents:download' object.pk as download_url %}
+    {% if download_url %}<p><a href="{{ download_url }}">Отвори качения файл</a></p>{% endif %}
+    {% url 'dossiers:list' as list_url %}
+    {% url 'dossiers:detail' object.expected.dossier_id as detail_url %}
+    {% include "shared/record_form.html" with dossier_context=object.expected.dossier cancel_url=detail_url|default:list_url submit_label="Запази проверката" %}
+{% endblock %}

@@ -1,4 +1,5 @@
-.brand { justify-content: space-between; }
+.brand { justify-content: space-between; flex-wrap: wrap; }
+.brand nav { display: flex; flex-wrap: wrap; gap: .5rem; }
 .brand-name { display: inline-flex; align-items: center; gap: .75rem; }
 .brand-name .folder { flex: none; }
 
@@ -46,6 +47,16 @@
 
 .library-card { width: min(46rem, calc(100% - 2rem)); overflow-wrap: anywhere; }
 .library-card h1 { margin-bottom: 1rem; }
+.record-table { width: 100%; margin-top: 1rem; border-collapse: collapse; table-layout: fixed; }
+.record-table th, .record-table td {
+    padding: .6rem .4rem;
+    border-bottom: 1px solid #d3ddd6;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+.record-table thead th { background: #edf3ef; }
+.record-table th:last-child { width: clamp(6.5rem, 30%, 12rem); }
 .procedure-list { margin: 1rem 0 0; padding-left: 1.25rem; }
 .procedure-list li + li { margin-top: .65rem; }
 .procedure-text p { margin: .65rem 0; }
@@ -54,6 +65,11 @@
 .procedure-actions a, .record-actions a { padding-block: .45rem; }
 .procedure-actions .delete-button { background: #80342e; }
 .procedure-actions .delete-button:hover { background: #6c2722; }
+
+.document-entry { padding: .8rem 0; border-top: 1px solid #d3ddd6; }
+.document-entry h3, .document-entry p { margin: .2rem 0 .45rem; }
+.document-entry summary { color: var(--accent); cursor: pointer; }
+.document-entry ol { margin: .4rem 0; padding-inline-start: 1.5rem; }
 
 .record-form select {
     width: 100%;
@@ -78,7 +94,7 @@
     font: inherit;
 }
 
-.procedure-form input[readonly] {
+.procedure-form input[readonly], .record-form input[readonly] {
     background: #edf3ef;
     color: #40574c;
 }

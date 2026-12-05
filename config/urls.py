@@ -15,4 +15,6 @@ urlpatterns = [
         name="profile",
     ),
     path("procedures/", include("procedures.urls")),
+    path("companies/", include("companies.urls")),
+    path("dossiers/", include("dossiers.urls")),
 ]

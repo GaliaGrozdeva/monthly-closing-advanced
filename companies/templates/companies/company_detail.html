@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}{{ object.name }}{% endblock %}
+{% block card_class %}library-card{% endblock %}
+
+{% block content %}
+    <h1 id="page-title">{{ object.name }}</h1>
+    <dl class="profile-details">
+        <dt>ЕИК</dt><dd>{{ object.eik }}</dd>
+        <dt>Месечни досиета</dt><dd>{{ object.dossiers.count }}</dd>
+    </dl>
+    <nav class="record-actions" aria-label="Действия за фирмата">
+        <a href="{% url 'companies:list' %}">Към фирмите</a>
+        {% if perms.companies.change_company %}
+            {% url 'companies:update' object.pk as edit_url %}
+            {% if edit_url %}<a href="{{ edit_url }}">Редактирай</a>{% endif %}
+        {% endif %}
+        {% if perms.companies.delete_company %}
+            {% url 'companies:delete' object.pk as delete_url %}
+            {% if delete_url %}<a href="{{ delete_url }}">Изтрий</a>{% endif %}
+        {% endif %}
+    </nav>
+{% endblock %}

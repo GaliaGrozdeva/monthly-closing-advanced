@@ -9,7 +9,7 @@
     {% if user.pk == object.author_id and perms.procedures.change_procedure %}
         {% url 'procedures:update' object.pk as edit_url %}
     {% endif %}
-    {% if can_delete %}
+    {% if user.pk == object.author_id and perms.procedures.delete_procedure %}
         {% url 'procedures:delete' object.pk as delete_url %}
     {% endif %}
     {% if edit_url or delete_url %}

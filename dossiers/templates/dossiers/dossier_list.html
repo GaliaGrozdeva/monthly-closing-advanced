@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Месечни досиета{% endblock %}
+{% block card_class %}library-card{% endblock %}
+
+{% block content %}
+    <h1 id="page-title">Месечни досиета</h1>
+    {% if perms.dossiers.add_dossier %}
+        {% url 'dossiers:create' as create_url %}
+        {% if create_url %}<a href="{{ create_url }}">Ново месечно досие</a>{% endif %}
+    {% endif %}
+    {% if object_list %}
+        <table class="record-table" aria-labelledby="page-title">
+            <thead><tr><th scope="col">Фирма</th><th scope="col">Месец</th></tr></thead>
+            <tbody>
+                {% for dossier in object_list %}
+                    {% url 'dossiers:detail' dossier.pk as detail_url %}
+                    <tr>
+                        <td>
+                            {% if detail_url %}<a href="{{ detail_url }}">{{ dossier.company.name }}</a>{% else %}{{ dossier.company.name }}{% endif %}
+                            <br><small>ЕИК {{ dossier.company.eik }}</small>
+                        </td>
+                        <td>{{ dossier.month|stringformat:"02d" }}.{{ dossier.year|stringformat:"d" }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Все още нямаш месечни досиета за преглед.</p>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,35 @@
+.report-card { width: min(52rem, calc(100% - 2rem)); }
+.report-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: .75rem 1rem;
+    margin-block: 1.25rem;
+}
+.report-controls > div { flex: 1 1 8rem; min-width: 0; margin: 0; }
+.report-controls > .errorlist { flex-basis: 100%; }
+.report-controls button { width: auto; }
+.report-totals {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+    gap: .75rem;
+    margin: 1rem 0;
+}
+.report-totals > div { padding: .8rem 1rem; border: 1px solid #bdcfc5; border-radius: .5rem; }
+.report-totals dt, .report-detail small, .print-tip { color: #426055; }
+.report-totals dd { margin: .15rem 0 0; font-size: 1.65rem; font-weight: 700; }
+.report-detail h3 { margin: 1.1rem 0 .25rem; }
+.report-detail small { font-size: .9rem; font-weight: 500; white-space: normal; }
+.report-detail ul { margin: .25rem 0; padding-inline-start: 1.45rem; }
+@page { size: A4 portrait; margin: 15mm; }
+@media print {
+    html, body { color: #182b25; background: white; }
+    .brand, .report-controls, .print-tip, .report-card footer { display: none; }
+    .card.report-card { width: 100%; margin: 0; padding: 0; border: 0; font-size: 11pt; }
+    .report-card h1 { font-size: 20pt; }
+    .report-card h2 { font-size: 14pt; }
+    .report-totals { grid-template-columns: repeat(2, 1fr); break-inside: avoid; }
+    .report-detail { break-before: page; }
+    .report-detail h2, .report-detail h3 { break-after: avoid; }
+    .report-detail li { break-inside: avoid; }
+}

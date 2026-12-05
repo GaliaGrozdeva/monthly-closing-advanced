@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block title %}Изтриване на месечно досие{% endblock %}
+{% block content %}
+    <h1 id="page-title">Изтриване на месечно досие</h1>
+    <p>Да се изтрие ли досието за <strong>{{ object.month|stringformat:"02d" }}.{{ object.year|stringformat:"d" }}</strong> на „<strong>{{ object.company.name }}</strong>“ с ЕИК {{ object.company.eik }}?</p>
+    {% url 'dossiers:detail' object.pk as detail_url %}
+    {% url 'dossiers:list' as list_url %}
+    {% include "shared/delete_actions.html" with cancel_url=detail_url|default:list_url label="Изтрий досието" %}
+{% endblock %}

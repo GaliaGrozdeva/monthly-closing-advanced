@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+
+{% block title %}Страницата не е намерена{% endblock %}
+{% block content %}
+    <h1 id="page-title">Страницата не е намерена</h1>
+    <p>Провери адреса или избери раздел от менюто.</p>
+    <a href="{% url 'procedures:list' %}">Към библиотеката</a>
+{% endblock %}

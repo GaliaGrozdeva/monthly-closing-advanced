@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Досие · {{ object.company.name }}{% endblock %}
+{% block card_class %}library-card{% endblock %}
+
+{% block content %}
+    <h1 id="page-title">Досие за {{ object.month|stringformat:"02d" }}.{{ object.year|stringformat:"d" }}</h1>
+    <dl class="profile-details">
+        <dt>Фирма</dt><dd>{{ object.company.name }}</dd>
+        <dt>ЕИК</dt><dd>{{ object.company.eik }}</dd>
+    </dl>
+    <nav class="record-actions" aria-label="Действия за досието">
+        <a href="{% url 'dossiers:list' %}">Към месечните досиета</a>
+        {% if perms.dossiers.change_dossier %}
+            {% url 'dossiers:update' object.pk as edit_url %}
+            {% if edit_url %}<a href="{{ edit_url }}">Редактирай</a>{% endif %}
+        {% endif %}
+        {% if perms.dossiers.delete_dossier %}
+            {% url 'dossiers:delete' object.pk as delete_url %}
+            {% if delete_url %}<a href="{{ delete_url }}">Изтрий</a>{% endif %}
+        {% endif %}
+    </nav>
+    {% url 'documents:expected-create' object.pk as expected_url %}
+    {% if expected_url %}{% include "documents/dossier_documents.html" %}{% endif %}
+{% endblock %}

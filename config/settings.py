@@ -24,6 +24,7 @@ INSTALLED_APPS = [
     'procedures.apps.ProceduresConfig',
     'companies.apps.CompaniesConfig',
     'dossiers.apps.DossiersConfig',
+    'documents.apps.DocumentsConfig',
 ]
 
 MIDDLEWARE = [

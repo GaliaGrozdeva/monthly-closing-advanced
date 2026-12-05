@@ -4,7 +4,13 @@ from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.db.models import Q
 from django.db.models.functions import Length
 from django.urls import reverse_lazy
-from django.views.generic import ListView, DetailView, CreateView, UpdateView
+from django.views.generic import (
+    CreateView,
+    DeleteView,
+    DetailView,
+    ListView,
+    UpdateView,
+)
 
 from .models import Procedure
 
@@ -44,6 +50,15 @@ class ProcedureUpdateView(PermissionRequiredMixin, UpdateView):
     model = Procedure
     fields = ["title", "instructions"]
     permission_required = "procedures.change_procedure"
+    success_url = reverse_lazy("procedures:list")
+
+    def get_queryset(self):
+        return Procedure.objects.filter(author=self.request.user)
+
+
+class ProcedureDeleteView(PermissionRequiredMixin, DeleteView):
+    model = Procedure
+    permission_required = "procedures.delete_procedure"
     success_url = reverse_lazy("procedures:list")
 
     def get_queryset(self):

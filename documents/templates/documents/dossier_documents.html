@@ -1,0 +1,44 @@
+<section aria-labelledby="expected-title">
+    <h2 id="expected-title">Очаквани документи</h2>
+    {% if perms.documents.add_expecteddocument %}
+        <p><a href="{{ expected_url }}">Добави очакван документ</a></p>
+    {% endif %}
+    {% for item in object.expected_documents.all %}
+        <section class="document-entry">
+            <h3>{{ item.document_type }} · {{ item.file_format|upper }}</h3>
+            {% with latest=item.uploads.first %}
+                {% if latest %}
+                    <p>{{ latest.get_status_display }}{% if latest.status == "returned" and latest.reason %} · {{ latest.reason }}{% endif %}</p>
+                {% else %}
+                    <p>Липсва файл</p>
+                {% endif %}
+                {% if perms.documents.add_documentupload %}
+                    {% if not latest or latest.status == "returned" %}
+                        {% url 'documents:upload' item.pk as upload_url %}
+                        {% if upload_url %}<p><a href="{{ upload_url }}">{% if latest %}Качи поправен файл{% else %}Качи файл{% endif %}</a></p>{% endif %}
+                    {% endif %}
+                {% endif %}
+                {% if latest.status == "pending" and perms.documents.change_documentupload %}
+                    {% url 'documents:review' latest.pk as review_url %}
+                    {% if review_url %}<p><a href="{{ review_url }}">Провери документа</a></p>{% endif %}
+                {% endif %}
+                {% if latest %}
+                    <details>
+                        <summary>Качени версии</summary>
+                        <ol>
+                            {% for version in item.uploads.all %}
+                                {% url 'documents:download' version.pk as file_url %}
+                                <li>
+                                    {% if file_url %}<a href="{{ file_url }}">{{ version.uploaded_at|date:"d.m.Y H:i" }}</a>{% else %}{{ version.uploaded_at|date:"d.m.Y H:i" }}{% endif %}
+                                    · {{ version.get_status_display }}{% if version.reason %} · {{ version.reason }}{% endif %}
+                                </li>
+                            {% endfor %}
+                        </ol>
+                    </details>
+                {% endif %}
+            {% endwith %}
+        </section>
+    {% empty %}
+        <p>За това досие все още няма зададени документи.</p>
+    {% endfor %}
+</section>
