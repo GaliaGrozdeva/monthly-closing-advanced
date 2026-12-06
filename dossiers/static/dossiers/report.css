@@ -24,7 +24,7 @@
 @page { size: A4 portrait; margin: 15mm; }
 @media print {
     html, body { color: #182b25; background: white; }
-    .brand, .report-controls, .print-tip, .report-card footer { display: none; }
+    .brand, .report-controls, .saved-periods, .print-tip, .report-card footer { display: none; }
     .card.report-card { width: 100%; margin: 0; padding: 0; border: 0; font-size: 11pt; }
     .report-card h1 { font-size: 20pt; }
     .report-card h2 { font-size: 14pt; }

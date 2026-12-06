@@ -15,3 +15,8 @@ class DossierForm(forms.ModelForm):
             company_field.queryset = user.companies.order_by("name")
         else:
             company_field.queryset = company_field.queryset.none()
+
+
+class ReportForm(forms.Form):
+    month = forms.IntegerField(label="Месец", min_value=1, max_value=12)
+    year = forms.IntegerField(label="Година", min_value=2000, max_value=2100)

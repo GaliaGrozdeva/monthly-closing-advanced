@@ -1,16 +1,19 @@
 {% extends "base.html" %}
+{% load periods %}
 
 {% block title %}Досие · {{ object.company.name }}{% endblock %}
 {% block card_class %}library-card{% endblock %}
 
 {% block content %}
-    <h1 id="page-title">Досие за {{ object.month|stringformat:"02d" }}.{{ object.year|stringformat:"d" }}</h1>
+    <h1 id="page-title">Досие за {{ object|period }}</h1>
     <dl class="profile-details">
         <dt>Фирма</dt><dd>{{ object.company.name }}</dd>
         <dt>ЕИК</dt><dd>{{ object.company.eik }}</dd>
+        <dt>Статус</dt><dd>{% if object.is_ready %}Готово{% else %}Неприключено{% endif %}</dd>
     </dl>
     <nav class="record-actions" aria-label="Действия за досието">
         <a href="{% url 'dossiers:list' %}">Към месечните досиета</a>
+        <a href="{% url 'dossiers:api-status' object.pk %}?format=json">Статус в JSON</a>
         {% if perms.dossiers.change_dossier %}
             {% url 'dossiers:update' object.pk as edit_url %}
             {% if edit_url %}<a href="{{ edit_url }}">Редактирай</a>{% endif %}

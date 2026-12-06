@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% load static %}
+{% load periods %}
 {% block title %}Справка за липсващи документи{% endblock %}
 {% block extra_head %}<link rel="stylesheet" href="{% static 'dossiers/report.css' %}">{% endblock %}
 {% block card_class %}library-card report-card{% endblock %}
@@ -16,8 +17,18 @@
             <button type="submit">Подготви справка</button>
         </form>
     {% endif %}
+    {% if saved_periods %}
+        <nav class="saved-periods" aria-labelledby="saved-periods-title">
+            <h2 id="saved-periods-title">Заявени справки</h2>
+            <ul>
+                {% for saved in saved_periods %}
+                    <li><a href="{{ report_url }}?month={{ saved.month|stringformat:'d' }}&amp;year={{ saved.year|stringformat:'d' }}">{{ saved|period }}</a></li>
+                {% endfor %}
+            </ul>
+        </nav>
+    {% endif %}
     {% if report %}
-        <h2>За {{ report.month|stringformat:"02d" }}.{{ report.year|stringformat:"d" }}</h2>
+        <h2>За {{ report|period }}</h2>
         {% if report.status == "ready" %}
             <dl class="report-totals">
                 <div><dt>Фирми с липси</dt><dd>{{ rows|length }}</dd></div>
@@ -26,7 +37,7 @@
             {% if rows %}
                 <p class="print-tip">За печат натисни <kbd>Ctrl</kbd> + <kbd>P</kbd>.</p>
                 <section class="report-detail" aria-labelledby="report-details-title">
-                    <h2 id="report-details-title">Липси по фирми · {{ report.month|stringformat:"02d" }}.{{ report.year|stringformat:"d" }}</h2>
+                    <h2 id="report-details-title">Липси по фирми · {{ report|period }}</h2>
                     {% for row in rows %}
                         <h3>{{ row.company_name }} <small>ЕИК {{ row.eik }}</small></h3>
                         <ul>{% for document in row.missing %}<li>{{ document }}</li>{% endfor %}</ul>
@@ -35,6 +46,8 @@
             {% else %}
                 <p>За избрания период няма липсващи документи.</p>
             {% endif %}
+        {% elif report.status == "outdated" %}
+            <p role="status">За да видиш актуалните фирми и липси за този период, натисни „Подготви справка“.</p>
         {% elif report.status == "failed" %}
             <p role="status">Справката не беше подготвена. Можеш да я заявиш отново за същия период.</p>
         {% else %}

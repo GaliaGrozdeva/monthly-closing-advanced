@@ -15,6 +15,11 @@
         "dossier"
       ],
       [
+        "add_documentupload",
+        "documents",
+        "documentupload"
+      ],
+      [
         "view_procedure",
         "procedures",
         "procedure"
@@ -66,6 +71,21 @@
         "view_dossier",
         "dossiers",
         "dossier"
+      ],
+      [
+        "view_monthlyreport",
+        "dossiers",
+        "monthlyreport"
+      ],
+      [
+        "add_expecteddocument",
+        "documents",
+        "expecteddocument"
+      ],
+      [
+        "change_documentupload",
+        "documents",
+        "documentupload"
       ],
       [
         "add_procedure",
