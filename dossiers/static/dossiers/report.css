@@ -9,6 +9,25 @@
 .report-controls > div { flex: 1 1 8rem; min-width: 0; margin: 0; }
 .report-controls > .errorlist { flex-basis: 100%; }
 .report-controls button { width: auto; }
+@media screen {
+    .report-heading {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: .5rem 1rem;
+        margin-block: 1.25rem 1rem;
+    }
+    .report-heading h2 { margin: 0; }
+    .report-print {
+        width: auto;
+        padding-inline: 1rem;
+        border: 1px solid var(--accent);
+        background: var(--paper);
+        color: var(--accent);
+    }
+    .report-print:hover { background: var(--soft); }
+}
 .report-totals {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
@@ -24,7 +43,8 @@
 @page { size: A4 portrait; margin: 15mm; }
 @media print {
     html, body { color: var(--ink); background: white; }
-    .brand, .report-controls, .saved-periods, .print-tip, .report-card footer { display: none; }
+    .brand, .report-controls, .saved-periods, .report-print, .print-tip, .report-card footer { display: none; }
+    .report-heading { display: contents; }
     .card.report-card { width: 100%; margin: 0; padding: 0; border: 0; background: white; font-size: 11pt; }
     .report-card h1 { padding-bottom: 2mm; border-bottom: .75pt solid var(--accent); font-size: 20pt; }
     .report-card h2 { font-size: 14pt; }

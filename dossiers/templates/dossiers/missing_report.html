@@ -28,14 +28,19 @@
         </nav>
     {% endif %}
     {% if report %}
-        <h2>За {{ report|period }}</h2>
+        <div class="report-heading">
+            <h2>За {{ report|period }}</h2>
+            {% if report.status == "ready" %}
+                <button type="button" class="report-print" onclick="window.print()">Печат / PDF</button>
+            {% endif %}
+        </div>
         {% if report.status == "ready" %}
             <dl class="report-totals">
                 <div><dt>Фирми с липси</dt><dd>{{ rows|length }}</dd></div>
                 <div><dt>Липсващи документи</dt><dd>{{ total_missing }}</dd></div>
             </dl>
+            <p class="print-tip">За печат натисни <kbd>Ctrl</kbd> + <kbd>P</kbd>.</p>
             {% if rows %}
-                <p class="print-tip">За печат натисни <kbd>Ctrl</kbd> + <kbd>P</kbd>.</p>
                 <section class="report-detail" aria-labelledby="report-details-title">
                     <h2 id="report-details-title">Липси по фирми · {{ report|period }}</h2>
                     {% for row in rows %}

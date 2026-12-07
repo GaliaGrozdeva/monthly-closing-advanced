@@ -45,7 +45,7 @@ git clone https://github.com/GaliaGrozdeva/monthly-closing-advanced.git
 cd monthly-closing-advanced
 ```
 
-Отвори PowerShell в папката с `manage.py`. За ново локално копие с Python 3.13 изпълни следните команди.
+Командите по-долу са за Windows с Python 3.13 и Python Launcher (`py`). Отвори PowerShell в папката с `manage.py`.
 
 ```powershell
 py -3.13 -m venv .venv
@@ -60,6 +60,8 @@ py -3.13 -m venv .venv
 ```powershell
 .\.venv\Scripts\python.exe manage.py db_worker --no-reload
 ```
+
+При Linux или macOS създай средата с `python3.13 -m venv .venv` и използвай `.venv/bin/python` вместо `.\.venv\Scripts\python.exe` в командите.
 
 За проверка пусни `.\.venv\Scripts\python.exe manage.py test`. Тестовете използват отделна база.
 
@@ -124,7 +126,7 @@ py -3.13 -m venv .venv
 
 Счетоводителят избира месец и година и натиска „Подготви справка“. Заявката се записва в базата. Отделният процес `db_worker` изчислява липсите. От „Справка за липси“ и „Заявени справки“ счетоводителят може да отвори периода отново. Броят се задължителните формати без файл или с последна върната версия. Качен файл, който чака проверка, вече е получен. Ако PDF е приет, а XML липсва, за фирмата има една липса.
 
-Справката показва общия брой липсващи документи и разбивка по фирми. При печат обобщението е на първата страница A4, а разбивката започва на следващата.
+Справката показва общия брой липсващи документи и разбивка по фирми. Бутонът „Печат / PDF“ до периода на готовата справка отваря прозореца за печат. Там избери принтер или запис като PDF. Обобщението е на първата страница A4. Ако има липси, разбивката по фирми започва на следващата.
 
 ## Настройки за разполагане
 
@@ -138,15 +140,16 @@ py -3.13 -m venv .venv
 | `DJANGO_DATA_DIR` | По подразбиране е папката с `manage.py`. | Съществуваща директория с права за запис на постоянен диск. В нея се пазят `db.sqlite3` и `media/`. |
 | `DJANGO_TRUST_PROXY_HTTPS` | По подразбиране е изключено. | `True` при доверен HTTPS прокси, който задава `X-Forwarded-Proto`. |
 
-Сайтът в alwaysdata използва Python WSGI. При разполагане инсталирай зависимостите във виртуална среда и задай едни и същи настройки за уеб приложението и работника за справките. Изпълни командите от папката с `manage.py`.
+Сайтът в alwaysdata използва Python WSGI. Задай едни и същи настройки за уеб приложението и работника за справките. Активирай виртуалната среда на сайта и изпълни командите от папката с `manage.py`. В alwaysdata `PIP_USER=0` позволява на `pip` да инсталира пакетите в тази среда.
 
 ```sh
+PIP_USER=0 python -m pip install -r requirements.txt whitenoise==6.12.0
 python manage.py migrate
 python manage.py loaddata initial_group_permissions
 python manage.py collectstatic --noinput
 python manage.py check --deploy
 ```
 
-В alwaysdata сайтът работи зад HTTPS. Инсталирай `whitenoise==6.12.0` във виртуалната среда на сайта. Във входния WSGI файл обвий `config.wsgi.application` с `WhiteNoise`. Задай за `root` пълния път до папката `staticfiles/`, създадена от `collectstatic`, а за `prefix` използвай `/static/`. Качените документи се отварят през защитения адрес в досието.
+В alwaysdata сайтът работи зад HTTPS. Във входния WSGI файл обвий `config.wsgi.application` с `WhiteNoise`. Задай за `root` пълния път до папката `staticfiles/`, създадена от `collectstatic`, а за `prefix` използвай `/static/`. Качените документи се отварят през защитения адрес в досието.
 
 В alwaysdata планирана задача стартира `python manage.py db_worker --batch --no-reload --no-startup-delay` всяка минута. Работникът обработва чакащите заявки и приключва. Заявка, направена между две изпълнения, се вижда като подготвяща се до следващото изпълнение.
